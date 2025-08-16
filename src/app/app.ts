@@ -1,12 +1,16 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { EmpresaInfoComponent } from './components/empresa-info/empresa-info';
+import { ProductosComponent } from './components/productos/productos';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [EmpresaInfoComponent, ProductosComponent],
+  template: `
+    <h1>Sistema de Inventario - Fashion Trends</h1>
+    <app-empresa-info></app-empresa-info>
+    <app-productos></app-productos>
+  `
 })
-export class App {
-  protected readonly title = signal('FashionTrends');
-}
+export class AppComponent {}

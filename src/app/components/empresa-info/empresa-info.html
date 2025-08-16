@@ -1,0 +1,15 @@
+<section class="card">
+  <h2>Información de la empresa</h2>
+  <p><strong>Nombre:</strong> {{ empresa.nombre }}</p>
+  <p><strong>RUC:</strong> {{ empresa.ruc }}</p>
+  <p><strong>Dirección:</strong> {{ empresa.direccion }}</p>
+  <p><strong>Teléfono:</strong> {{ empresa.telefono }}</p>
+  <p><strong>Email:</strong> {{ empresa.email }}</p>
+
+  <h3>Sucursales</h3>
+  <ul>
+    <li *ngFor="let s of empresa.sucursales">
+      {{ s.nombre }} — {{ s.direccion }}
+    </li>
+  </ul>
+</section>

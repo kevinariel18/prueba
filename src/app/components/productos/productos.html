@@ -1,0 +1,33 @@
+<h2>Lista de Productos</h2>
+
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th>Categoría</th>
+      <th>Sucursal</th>
+      <th>Cantidad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container *ngFor="let p of productos">
+      <tr *ngFor="let s of p.stocks; let i = index">
+        
+        <td *ngIf="i === 0" [attr.rowspan]="p.stocks.length">{{ p.nombre }}</td>
+        <td *ngIf="i === 0" [attr.rowspan]="p.stocks.length">{{ p.categoria }}</td>
+        <td>{{ s.sucursal }}</td>
+        <td>{{ s.cantidad }}</td>
+      </tr>
+      <tr>
+        <td colspan="2"><em>Subtotal producto:</em></td>
+        <td colspan="2"><strong>{{ totalPorProducto(p) }}</strong></td>
+      </tr>
+    </ng-container>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3"><strong>Total general</strong></td>
+      <td><strong>{{ total }}</strong></td>
+    </tr>
+  </tfoot>
+</table>
